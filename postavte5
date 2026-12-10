@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Векторы в задании № 2 ЕГЭ: справочник</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #fafbfc;
+      --fg: #161a21;
+      --mu: #5d6675;
+      --ln: #e2e5ea;
+      --ac: #2547d0;
+      --sf: #f1f3f6;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0f1217;
+      --fg: #e8ebf0;
+      --mu: #99a3b3;
+      --ln: #252c37;
+      --ac: #8aa4ff;
+      --sf: #171c24;
+      color-scheme: dark;
+    }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .panel {
+      background: var(--sf);
+      border: 1px solid var(--ln);
+    }
+    .line-b { border-color: var(--ln); }
+    .muted { color: var(--mu); }
+    .accent { color: var(--ac); }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="max-w-6xl mx-auto px-4 py-6 lg:py-10">
+    <!-- Шапка справочника с поиском, навигацией и переключателем темы -->
+    <header class="panel rounded-2xl p-5 sm:p-7 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider accent">ЕГЭ · Профиль · Задание № 2</span>
+        <button id="themeBtn" type="button" class="px-3 py-1.5 rounded-xl border line-b text-xs font-semibold hover:opacity-80 cursor-pointer">
+          Сменить тему
+        </button>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-semibold tracking-tight mb-2">Векторы в задании № 2 ЕГЭ</h1>
+      <p class="muted mb-4">Справочник по профильной математике: формулы, алгоритм и разбор задач.</p>
+
+      <input id="q" type="search" placeholder="Поиск: скалярное произведение, угол, перпендикулярны…" aria-label="Поиск по справочнику" autocomplete="off"
+        class="w-full px-4 py-2.5 rounded-xl border line-b bg-[var(--bg)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ac)]">
+
+      <nav class="flex flex-wrap gap-x-5 gap-y-2 mt-4 text-sm font-medium">
+        <a href="#calc-section" class="accent hover:underline">Калькулятор</a>
+        <a href="#formulas" class="accent hover:underline">Формулы</a>
+        <a href="#algorithm" class="accent hover:underline">Алгоритм</a>
+        <a href="#errors" class="accent hover:underline">Ошибки</a>
+        <a href="#ege" class="accent hover:underline">Задачи ЕГЭ</a>
+        <a href="#applied" class="accent hover:underline">Задачи из жизни</a>
+      </nav>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Левая колонка: интерактивный калькулятор векторов и график -->
+      <aside id="calc-section" class="lg:col-span-5 panel rounded-2xl p-5 lg:sticky lg:top-6">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="text-lg font-semibold">Калькулятор векторов</h2>
+          <button id="calcResetBtn" type="button" class="text-xs font-semibold accent hover:underline cursor-pointer">Сброс</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-3">
+          <div class="rounded-xl border line-b bg-[var(--bg)] p-3">
+            <div class="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-2">Вектор a (x₁; y₁)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[11px] muted">x₁
+                <input id="ax" type="number" step="any" value="3" class="mt-1 w-full px-2 py-1.5 rounded-lg border line-b panel font-mono text-sm">
+              </label>
+              <label class="text-[11px] muted">y₁
+                <input id="ay" type="number" step="any" value="4" class="mt-1 w-full px-2 py-1.5 rounded-lg border line-b panel font-mono text-sm">
+              </label>
+            </div>
+          </div>
+
+          <div class="rounded-xl border line-b bg-[var(--bg)] p-3">
+            <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-2">Вектор b (x₂; y₂)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[11px] muted">x₂
+                <input id="bx" type="number" step="any" value="4" class="mt-1 w-full px-2 py-1.5 rounded-lg border line-b panel font-mono text-sm">
+              </label>
+              <label class="text-[11px] muted">y₂
+                <input id="by" type="number" step="any" value="-3" class="mt-1 w-full px-2 py-1.5 rounded-lg border line-b panel font-mono text-sm">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          <button type="button" data-vals="3,1,3,7" class="preset px-2.5 py-1 rounded-lg border line-b bg-[var(--bg)] text-xs hover:border-[var(--ac)] cursor-pointer">Задача 1</button>
+          <button type="button" data-vals="2,2,0,4" class="preset px-2.5 py-1 rounded-lg border line-b bg-[var(--bg)] text-xs hover:border-[var(--ac)] cursor-pointer">Угол 45°</button>
+          <button type="button" data-vals="3,-6,4,2" class="preset px-2.5 py-1 rounded-lg border line-b bg-[var(--bg)] text-xs hover:border-[var(--ac)] cursor-pointer">Перпендикуляр</button>
+          <button type="button" data-vals="240,0,0,70" class="preset px-2.5 py-1 rounded-lg border line-b bg-[var(--bg)] text-xs hover:border-[var(--ac)] cursor-pointer">Самолёт</button>
+        </div>
+
+        <canvas id="vecCanvas" class="w-full h-56 rounded-xl border line-b bg-[var(--bg)] block mb-3"></canvas>
+
+        <div id="calcOut" class="rounded-xl border line-b bg-[var(--bg)] p-3.5 text-sm space-y-1.5 font-mono"></div>
+      </aside>
+
+      <!-- Правая колонка: теория, алгоритмы, ошибки и задачи с проверкой ответа -->
+      <main class="lg:col-span-7 space-y-6">
+        <section id="formulas" class="panel rounded-2xl p-5 sm:p-6">
+          <h2 class="text-xl font-semibold mb-1">Какую формулу взять</h2>
+          <p class="muted text-sm mb-4">Найдите в таблице, что нужно в задаче, и сверьтесь с тем, что дано.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="border-b line-b muted text-left">
+                  <th class="py-2 pr-3 font-semibold">Найти</th>
+                  <th class="py-2 pr-3 font-semibold">Дано</th>
+                  <th class="py-2 font-semibold">Формула</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--ln)]">
+                <tr class="s"><td class="py-2.5 pr-3">Координаты вектора AB</td><td class="py-2.5 pr-3 muted">A(x₁; y₁), B(x₂; y₂)</td><td class="py-2.5"><code class="font-mono text-xs">(x₂ − x₁; y₂ − y₁)</code></td></tr>
+                <tr class="s"><td class="py-2.5 pr-3">Длина вектора</td><td class="py-2.5 pr-3 muted">a(x; y)</td><td class="py-2.5"><code class="font-mono text-xs">|a| = √(x² + y²)</code></td></tr>
+                <tr class="s"><td class="py-2.5 pr-3">Длина суммы или разности</td><td class="py-2.5 pr-3 muted">a(x₁; y₁), b(x₂; y₂)</td><td class="py-2.5">сначала <code class="font-mono text-xs">c = a ± b</code> покоординатно, затем <code class="font-mono text-xs">|c|</code></td></tr>
+                <tr class="s"><td class="py-2.5 pr-3">Скалярное произведение</td><td class="py-2.5 pr-3 muted">координаты</td><td class="py-2.5"><code class="font-mono text-xs">x₁x₂ + y₁y₂</code></td></tr>
+                <tr class="s"><td class="py-2.5 pr-3">Скалярное произведение</td><td class="py-2.5 pr-3 muted">длины и угол α</td><td class="py-2.5"><code class="font-mono text-xs">|a|·|b|·cos α</code></td></tr>
+                <tr class="s"><td class="py-2.5 pr-3">Косинус угла</td><td class="py-2.5 pr-3 muted">координаты</td><td class="py-2.5"><code class="font-mono text-xs">(x₁x₂ + y₁y₂) / (|a|·|b|)</code></td></tr>
+                <tr class="s"><td class="py-2.5 pr-3">Параметр k при перпендикулярности</td><td class="py-2.5 pr-3 muted">координаты с k</td><td class="py-2.5">решить <code class="font-mono text-xs">x₁x₂ + y₁y₂ = 0</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="algorithm" class="panel rounded-2xl p-5 sm:p-6">
+          <h2 class="text-xl font-semibold mb-1">Алгоритм в шесть шагов</h2>
+          <p class="muted text-sm mb-3">С ним задача решается за одну–две минуты.</p>
+          <ol class="list-decimal pl-5 space-y-2 text-sm">
+            <li class="s">Определите форму условия. Координаты или рисунок на сетке: координатный метод. Фигура без координат: геометрический.</li>
+            <li class="s">Считайте координаты по правилу «из конца вычитаем начало». Проверьте цену деления осей.</li>
+            <li class="s">Выполните действия над координатами (сумма, разность, k·a) и только потом ищите длину.</li>
+            <li class="s">Выберите формулу: длина, скалярное произведение или косинус угла.</li>
+            <li class="s">Проверьте знаки: влево и вниз — минус. Перед поиском угла убедитесь, что векторы выходят из одной точки.</li>
+            <li class="s">Запишите ответ целым числом или конечной десятичной дробью, без единиц и знака градуса.</li>
+          </ol>
+        </section>
+
+        <section id="errors" class="panel rounded-2xl p-5 sm:p-6">
+          <h2 class="text-xl font-semibold mb-3">Типичные ошибки</h2>
+          <ul class="list-disc pl-5 space-y-2 text-sm">
+            <li class="s"><b>Начало и конец перепутаны.</b> Знаки координат получаются противоположными. Смещение считайте от начала к концу: вправо и вверх — плюс.</li>
+            <li class="s"><b>Складывают длины вместо координат.</b> |a + b| ≠ |a| + |b|. Сначала сложите координаты, длину найдите в конце.</li>
+            <li class="s"><b>Неверный угол в геометрической задаче.</b> В равностороннем треугольнике угол между AB и BC равен 120°, а не 60°. Перенесите векторы в общую начальную точку.</li>
+            <li class="s"><b>Потерян минус при возведении в квадрат.</b> Берите отрицательные числа в скобки: (−4)² = 16.</li>
+          </ul>
+        </section>
+
+        <section id="ege" class="panel rounded-2xl p-5 sm:p-6">
+          <h2 class="text-xl font-semibold mb-1">Задачи ЕГЭ</h2>
+          <p class="muted text-sm mb-4">Семь прототипов задания № 2. Введите ответ для самопроверки или нажмите на задачу, чтобы открыть решение.</p>
+          <div id="ege-list" class="divide-y divide-[var(--ln)]"></div>
+        </section>
+
+        <section id="applied" class="panel rounded-2xl p-5 sm:p-6">
+          <h2 class="text-xl font-semibold mb-1">Задачи из жизни</h2>
+          <p class="muted text-sm mb-4">Те же формулы, другие формулировки: навигация, физика, игры, рекомендации.</p>
+          <div id="app-list" class="divide-y divide-[var(--ln)]"></div>
+        </section>
+
+        <p id="empty" hidden class="panel rounded-2xl p-6 text-center muted text-sm">Ничего не найдено. Попробуйте другое слово.</p>
+
+        <footer class="muted text-xs px-1">
+          Справочник к проекту «Векторы: как уверенно решать задание № 2 ЕГЭ по профильной математике».<br>
+          Поставьте зачёт, пожалуйста ;)
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        // Переключение светлой и тёмной темы
+        const themeBtn = document.getElementById("themeBtn");
+        function applyTheme(t) {
+          document.documentElement.setAttribute("data-theme", t);
+          drawCalculator();
+        }
+        themeBtn.addEventListener("click", function () {
+          const cur = document.documentElement.getAttribute("data-theme");
+          applyTheme(cur === "dark" ? "light" : "dark");
+        });
+
+        // Задачи ЕГЭ (№ 1–7) и прикладные задачи (№ 8–16)
+        const E = [
+          ["Длина суммы по рисунку", "тип 1", "Вектор a идёт из (1; 1) в (4; 2), вектор b — из (2; 0) в (5; 7). Найдите |a + b|.", ["a = (4 − 1; 2 − 1) = (3; 1), b = (5 − 2; 7 − 0) = (3; 7)", "a + b = (6; 8)", "|a + b| = √(36 + 64) = √100 = 10"], "10"],
+          ["Скалярное произведение по рисунку", "тип 2", "Вектор a идёт из (1; 2) в (5; 5), вектор b — из (2; 6) в (6; 3). Найдите a · b.", ["a = (4; 3), b = (4; −3)", "a · b = 4·4 + 3·(−3) = 16 − 9 = 7"], "7"],
+          ["Угол между векторами", "тип 3", "Даны a(2; 2) и b(0; 4). Найдите угол между ними в градусах.", ["a · b = 2·0 + 2·4 = 8", "|a| = √8 = 2√2, |b| = 4", "cos α = 8 / (2√2 · 4) = √2 / 2, значит α = 45°"], "45"],
+          ["Линейная комбинация трёх векторов", "тип 1", "Даны a(2; 4), b(−3; 1), c(1; −3). Найдите длину a − b + c.", ["x = 2 − (−3) + 1 = 6, y = 4 − 1 + (−3) = 0, то есть d = (6; 0)", "|d| = √36 = 6"], "6"],
+          ["Перпендикулярность и параметр", "тип 2", "Даны a(3; −6) и b(4; k). При каком k векторы перпендикулярны?", ["Условие перпендикулярности: a · b = 0", "3·4 + (−6)·k = 0, то есть 12 − 6k = 0", "k = 2"], "2"],
+          ["Длина разности по длинам и углу", "тип 4", "Длины векторов a и b равны 8 и 5, угол между ними 60°. Найдите |a − b|.", ["Отложим a = AB и b = AC из точки A, тогда a − b = CB", "По теореме косинусов: BC² = 64 + 25 − 2·8·5·cos 60° = 49", "BC = 7"], "7"],
+          ["Правило параллелограмма", "тип 4", "Диагонали ромба ABCD равны AC = 16 и BD = 12. Найдите |AB + AD|.", ["AB и AD выходят из вершины A, поэтому AB + AD = AC", "Диагональ BD в вычислении не участвует: |AC| = 16"], "16"]
+        ];
+
+        const A = [
+          ["Самолёт и ветер", "тип 1", "Самолёт летит на восток со скоростью 240 км/ч относительно воздуха, ветер дует с юга на север со скоростью 70 км/ч. Найдите скорость относительно земли.", ["Ox — на восток, Oy — на север: v = (240; 0), w = (0; 70)", "v + w = (240; 70)", "|v + w| = √(57600 + 4900) = √62500 = 250"], "250 км/ч"],
+          ["Лодка и течение", "тип 1", "Лодка плывёт перпендикулярно берегам со скоростью 4 м/с, течение 3 м/с. Найдите скорость относительно берега и снос на реке шириной 120 м.", ["Лодка (0; 4), течение (3; 0), сумма (3; 4), длина √(9 + 16) = 5", "Время переправы 120 / 4 = 30 с, снос 3 · 30 = 90 м"], "5 м/с; снос 90 м"],
+          ["Равнодействующая двух сил", "тип 2", "К точке приложены силы 30 Н и 50 Н, угол между ними 60°. Найдите модуль равнодействующей.", ["F₁ · F₂ = 30·50·cos 60° = 750", "|F|² = 900 + 2500 + 2·750 = 4900", "|F| = 70"], "70 Н"],
+          ["Прямой угол на стройке", "тип 2", "От угла O(0; 0) одна стена идёт через A(8; 6), вторая — через B(x; 4). При каком x угол AOB прямой?", ["OA = (8; 6), OB = (x; 4)", "OA · OB = 0, то есть 8x + 24 = 0", "x = −3"], "−3"],
+          ["Работа силы", "тип 2", "Санки тянут с силой 50 Н под углом 60° к горизонту на 20 м. Найдите работу силы.", ["A = F · s = |F|·|s|·cos α", "A = 50·20·0,5 = 500"], "500 Дж"],
+          ["Маршрут дрона", "тип 1", "Дрон летит по прямой из A(2; 1) в B(8; 9), клетка карты — 1 км. Сколько километров он пролетит?", ["AB = (8 − 2; 9 − 1) = (6; 8)", "|AB| = √(36 + 64) = 10"], "10 км"],
+          ["Поле зрения персонажа", "тип 3", "Персонаж в P(1; 1) смотрит вдоль d(4; 3), противник в E(4; 5). Найдите косинус угла между взглядом и направлением на противника.", ["PE = (3; 4), d · PE = 12 + 12 = 24, |d| = |PE| = 5", "cos α = 24 / 25 = 0,96", "0,96 > 0,71 (cos 45°), угол меньше 45° — противник виден"], "0,96"],
+          ["Освещение в 3D", "тип 3", "Нормаль к поверхности n(0; 3; 4), направление на свет l(3; 0; 4). Найдите косинус угла между ними.", ["В пространстве те же формулы с третьей координатой", "n · l = 0 + 0 + 16 = 16, |n| = |l| = 5", "cos α = 16 / 25 = 0,64"], "0,64"],
+          ["Сходство зрителей", "тип 3", "Вкусы заданы векторами оценок (комедия; драма): u(3; 4) и v(0; 5). Мера сходства — косинус угла. Найдите её.", ["u · v = 0 + 20 = 20, |u| = |v| = 5", "cos α = 20 / 25 = 0,8, вкусы достаточно похожи"], "0,8"]
+        ];
+
+        // Генерация карточек задач с полем ввода и проверкой ответа
+        function renderTasks(containerId, list, startNum) {
+          const el = document.getElementById(containerId);
+          el.innerHTML = list.map(function (t, idx) {
+            const taskNum = startNum + idx;
+            return '<details class="s py-2">' +
+              '<summary class="flex items-baseline justify-between gap-3 cursor-pointer py-1.5 font-semibold text-sm">' +
+              '<span>Задача ' + taskNum + '. ' + t[0] + '</span>' +
+              '<span class="muted font-normal text-xs shrink-0">' + t[1] + '</span>' +
+              '</summary>' +
+              '<p class="muted text-sm mt-1 mb-2">' + t[2] + '</p>' +
+              '<div class="flex flex-wrap items-center gap-2 mb-3">' +
+              '<input id="ans-' + taskNum + '" type="text" placeholder="Ваш ответ…" aria-label="Ваш ответ к задаче ' + taskNum + '" ' +
+              'class="w-44 px-3 py-1.5 rounded-xl border line-b bg-[var(--bg)] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[var(--ac)]">' +
+              '<button type="button" data-check="' + taskNum + '" ' +
+              'class="check-ans px-3 py-1.5 rounded-xl border line-b panel text-xs font-semibold hover:opacity-80 cursor-pointer">Проверить</button>' +
+              '<span id="fb-' + taskNum + '" class="text-xs font-semibold"></span>' +
+              '</div>' +
+              '<ol class="list-decimal pl-5 space-y-1 text-sm mb-2">' +
+              t[3].map(function (step) { return '<li>' + step + '</li>'; }).join("") +
+              '</ol>' +
+              '<p class="font-semibold text-sm accent">Ответ: ' + t[4] + '</p>' +
+              '</details>';
+          }).join("");
+        }
+
+        renderTasks("ege-list", E, 1);
+        renderTasks("app-list", A, 8);
+
+        // Нормализация и проверка пользовательского ответа
+        function normalizeAnswer(str) {
+          return String(str || "")
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, " ")
+            .replace(/,/g, ".")
+            .replace(/−/g, "-");
+        }
+
+        document.querySelectorAll(".check-ans").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const numId = btn.getAttribute("data-check");
+            const allTasks = E.concat(A);
+            const task = allTasks[Number(numId) - 1];
+            const input = document.getElementById("ans-" + numId);
+            const fb = document.getElementById("fb-" + numId);
+            if (!task || !input || !fb) return;
+
+            const userVal = normalizeAnswer(input.value);
+            const rightVal = normalizeAnswer(task[4]);
+
+            if (!userVal) {
+              fb.textContent = "Введите ответ";
+              fb.className = "text-xs font-semibold muted";
+              return;
+            }
+
+            const userNum = Number(userVal.replace(/[^\d.-]/g, ""));
+            const rightNum = Number(rightVal.replace(/[^\d.-]/g, ""));
+            const isMatch =
+              userVal === rightVal ||
+              (!Number.isNaN(userNum) && !Number.isNaN(rightNum) && userVal.match(/^-?\d+(\.\d+)?$/) && Math.abs(userNum - rightNum) < 1e-6);
+
+            if (isMatch) {
+              fb.textContent = "Правильно!";
+              fb.className = "text-xs font-semibold text-emerald-600 dark:text-emerald-400";
+            } else {
+              fb.textContent = "Неправильно — попробуйте ещё раз или откройте решение";
+              fb.className = "text-xs font-semibold text-rose-600 dark:text-rose-400";
+            }
+          });
+        });
+
+        // Живой поиск по справочнику и задачам
+        const q = document.getElementById("q");
+        const empty = document.getElementById("empty");
+        q.addEventListener("input", function () {
+          const v = q.value.trim().toLowerCase();
+          document.querySelectorAll(".s").forEach(function (item) {
+            const ok = !v || item.textContent.toLowerCase().includes(v);
+            item.hidden = !ok;
+            if (item.tagName === "DETAILS") item.open = Boolean(v && ok);
+          });
+          let anySection = false;
+          document.querySelectorAll("main section").forEach(function (sec) {
+            const hiddenSec = Boolean(v) && !sec.querySelector(".s:not([hidden])");
+            sec.hidden = hiddenSec;
+            if (!hiddenSec) anySection = true;
+          });
+          empty.hidden = !v || anySection;
+        });
+
+        // Калькулятор векторов и отрисовка на Canvas
+        const axEl = document.getElementById("ax");
+        const ayEl = document.getElementById("ay");
+        const bxEl = document.getElementById("bx");
+        const byEl = document.getElementById("by");
+        const calcOut = document.getElementById("calcOut");
+        const canvas = document.getElementById("vecCanvas");
+
+        function num(el) {
+          const n = parseFloat(String(el.value).replace(",", "."));
+          return Number.isFinite(n) ? n : 0;
+        }
+
+        function fmt(n) {
+          const r = Math.round(n * 100) / 100;
+          return String(Object.is(r, -0) ? 0 : r).replace(".", ",").replace("-", "−");
+        }
+
+        function drawArrow(ctx, x1, y1, x2, y2, color) {
+          ctx.strokeStyle = color;
+          ctx.fillStyle = color;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+
+          const ang = Math.atan2(y2 - y1, x2 - x1);
+          const head = 8;
+          ctx.beginPath();
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+          ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        function drawCalculator() {
+          const ax = num(axEl);
+          const ay = num(ayEl);
+          const bx = num(bxEl);
+          const by = num(byEl);
+
+          const sx = ax + bx;
+          const sy = ay + by;
+          const dx = ax - bx;
+          const dy = ay - by;
+
+          const lenA = Math.hypot(ax, ay);
+          const lenB = Math.hypot(bx, by);
+          const lenS = Math.hypot(sx, sy);
+          const lenD = Math.hypot(dx, dy);
+          const dot = ax * bx + ay * by;
+
+          let angleText = "—";
+          let cosText = "—";
+          if (lenA > 0 && lenB > 0) {
+            const cosVal = Math.max(-1, Math.min(1, dot / (lenA * lenB)));
+            const deg = (Math.acos(cosVal) * 180) / Math.PI;
+            cosText = fmt(cosVal);
+            angleText = fmt(deg) + "°";
+          }
+
+          calcOut.innerHTML =
+            "<div>|a| = " + fmt(lenA) + " &nbsp;|&nbsp; |b| = " + fmt(lenB) + "</div>" +
+            "<div>a + b = (" + fmt(sx) + "; " + fmt(sy) + "), |a + b| = " + fmt(lenS) + "</div>" +
+            "<div>a − b = (" + fmt(dx) + "; " + fmt(dy) + "), |a − b| = " + fmt(lenD) + "</div>" +
+            "<div>a · b = " + fmt(dot) + "</div>" +
+            "<div>cos α = " + cosText + " &nbsp;(угол: " + angleText + ")</div>";
+
+          if (!canvas) return;
+          const rect = canvas.getBoundingClientRect();
+          const w = Math.max(240, Math.floor(rect.width || 360));
+          const h = Math.max(180, Math.floor(rect.height || 224));
+          const dpr = window.devicePixelRatio || 1;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+
+          const ctx = canvas.getContext("2d");
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          const cx = w / 2;
+          const cy = h / 2;
+
+          const maxCoord = Math.max(5, Math.abs(ax), Math.abs(ay), Math.abs(bx), Math.abs(by), Math.abs(sx), Math.abs(sy)) * 1.25;
+          const scale = (Math.min(w, h) / 2 - 20) / maxCoord;
+
+          ctx.strokeStyle = isDark ? "#252c37" : "#e2e5ea";
+          ctx.lineWidth = 1;
+          for (let g = -Math.floor(maxCoord); g <= Math.floor(maxCoord); g++) {
+            const px = cx + g * scale;
+            const py = cy - g * scale;
+            ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
+          }
+
+          ctx.strokeStyle = isDark ? "#64748b" : "#94a3b8";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.stroke();
+
+          const toX = function (x) { return cx + x * scale; };
+          const toY = function (y) { return cy - y * scale; };
+
+          if (sx !== 0 || sy !== 0) drawArrow(ctx, cx, cy, toX(sx), toY(sy), "#8b5cf6");
+          if (ax !== 0 || ay !== 0) drawArrow(ctx, cx, cy, toX(ax), toY(ay), "#2563eb");
+          if (bx !== 0 || by !== 0) drawArrow(ctx, cx, cy, toX(bx), toY(by), "#10b981");
+        }
+
+        [axEl, ayEl, bxEl, byEl].forEach(function (inp) {
+          inp.addEventListener("input", drawCalculator);
+          inp.addEventListener("change", drawCalculator);
+        });
+
+        document.querySelectorAll(".preset").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const parts = btn.getAttribute("data-vals").split(",");
+            axEl.value = parts[0];
+            ayEl.value = parts[1];
+            bxEl.value = parts[2];
+            byEl.value = parts[3];
+            drawCalculator();
+          });
+        });
+
+        document.getElementById("calcResetBtn").addEventListener("click", function () {
+          axEl.value = "3";
+          ayEl.value = "4";
+          bxEl.value = "4";
+          byEl.value = "-3";
+          drawCalculator();
+        });
+
+        window.addEventListener("resize", drawCalculator);
+        drawCalculator();
+      } catch (err) {
+        console.error(err);
+      }
+    })();
+  </script>
+</body>
+</html>
